@@ -1,0 +1,16 @@
+# dsh-session-delete-plus 的 bundle 级挂载补丁：随包安装进 profile 的 layers。
+#
+# 效果 = 目标 profile 的 cordis.patch.yml 追加（include 层已存在，insert 定位到它）：
+#
+#   - insert:
+#       target: include
+#       rows:
+#         - id: dsh-session-delete-plus
+#           name: dsh-session-delete-plus
+#
+# include 为全 profile 共享的容器行，id 在本 bundle 内唯一即可；
+# name 即 npm 包名——插件模块按此名从 node_modules 解析。
+
+- insert:
+    - id: dsh-session-delete-plus
+      name: dsh-session-delete-plus
