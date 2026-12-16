@@ -1,12 +1,13 @@
 {
   "name": "dsh-session-delete-plus",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "DSH sidebar session deletion & bulk archive: adds delete-session to session row menus and archive-all/delete-all to workspace row menus",
   "type": "module",
   "main": "index.js",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
     "./package.json": "./package.json"
   },
   "dsh": {
@@ -23,6 +24,7 @@
     "index.js",
     "client.js",
     "cordis.patch.yml",
+    "locale/*.json",
     "README.md",
     "LICENSE"
   ],

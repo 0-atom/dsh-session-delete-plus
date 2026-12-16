@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session delete plus",
+    "description": "Adds Delete Session to session row menus and Archive All Sessions / Delete All Sessions to workspace row menus in the DSH sidebar. Deletion permanently removes the session's local files in a restricted sandbox and cannot be undone; running sessions are force-terminated. Menu labels follow the GUI language."
+  }
+}

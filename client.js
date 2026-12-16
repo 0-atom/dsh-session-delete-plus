@@ -48,13 +48,17 @@ window.__ModuleLoader__.load({
 			].join("\n");
 			document.head.appendChild(styleTag);
 
-			/* ---- 语言（跟随 GUI locale；默认中文） ---- */
-			var lang = "zh";
+			/* ---- 语言（跟随 GUI locale；默认中文） ----
+			   LocaleSnapshot 形如 { active, locales, revision }；Host 存储的偏好
+			   在插件激活后才异步送达，切换/送达都经 locale/change 事件通知。 */
 			var locale = (typeof ctx.get === "function") ? ctx.get("locale") : undefined;
+			function langOf(snap) {
+				var lid = typeof snap === "string" ? snap : (snap !== null && snap !== undefined && typeof snap.active === "string" ? snap.active : "");
+				return lid.toLowerCase().indexOf("en") === 0 ? "en" : "zh";
+			}
+			var lang = "zh";
 			try {
-				var snap = locale !== undefined && typeof locale.getLocale === "function" ? locale.getLocale() : undefined;
-				var lid = typeof snap === "string" ? snap : (snap !== null && snap !== undefined && typeof snap.id === "string" ? snap.id : "");
-				if (lid.toLowerCase().indexOf("en") === 0) lang = "en";
+				if (locale !== undefined && typeof locale.getLocale === "function") lang = langOf(locale.getLocale());
 			} catch (e) {}
 
 			var DICT = {
@@ -100,6 +104,11 @@ window.__ModuleLoader__.load({
 				}
 			};
 			var L = DICT[lang];
+			/* 菜单项与弹窗都在打开时读 L，切换语言后重建即生效。 */
+			ctx.on("locale/change", function (snap) {
+				lang = langOf(snap);
+				L = DICT[lang];
+			});
 
 			var ICONS = {
 				trash: "M2.5 4.2h11M6.3 2h3.4M4.2 4.2l.6 8.6c0 .7.6 1.2 1.2 1.2h4c.7 0 1.2-.5 1.2-1.2l.6-8.6M6.5 7v4.2M9.5 7v4.2",

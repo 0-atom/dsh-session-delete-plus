@@ -81,7 +81,7 @@ pnpm add <tarball 路径>   # 用绝对路径；Windows 形如 C:\path\to\dsh-se
 
 ### 兼容性
 
-- DSH `0.1.0-rc.6` 与 `0.2.x`（在 0.2.2-rc.5 实测通过）
+- DSH `0.1.0-rc.6`、`0.2.x` 与 `0.3.x`（在 0.2.2-rc.5、0.3.0-rc.2 实测通过）
 - Windows / Linux（删除命令按平台自动选择）
 
 ### 说明
@@ -162,7 +162,7 @@ Restart DSH to take effect.
 
 ### Compatibility
 
-- DSH `0.1.0-rc.6` and `0.2.x` (tested on 0.2.2-rc.5)
+- DSH `0.1.0-rc.6`, `0.2.x`, and `0.3.x` (tested on 0.2.2-rc.5 and 0.3.0-rc.2)
 - Windows / Linux (the removal command is chosen automatically per platform)
 
 ### Notes
